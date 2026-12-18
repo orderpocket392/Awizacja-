@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awizacja – TV</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif; height: 100%; }
+    #login { max-width: 420px; margin: 12vh auto; text-align: center; font-size: 20px; }
+    #login input { font-size: 32px; text-align: center; letter-spacing: 6px; width: 100%; padding: 10px; border: 2px solid #000; text-transform: uppercase; }
+    #login button { margin-top: 14px; font-size: 22px; padding: 12px 30px; background: #00e5e5; border: 2px solid #000; font-weight: 700; cursor: pointer; }
+    #err { color: #c00; margin-top: 10px; }
+    #board { display: none; height: 100vh; flex-direction: column; }
+    .bar { display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: #f3f3f3; border-bottom: 1px solid #ccc; font-size: 15px; }
+    .bar .sp { flex: 1; }
+    .bar button, .bar select { font-size: 15px; padding: 4px 10px; }
+    #clock { font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; }
+    #grid { flex: 1; display: flex; gap: 14px; padding: 10px; min-height: 0; }
+    .tbl { display: flex; flex-direction: column; min-width: 0; }
+    table { border-collapse: collapse; width: 100%; flex: 1; table-layout: fixed; }
+    th, td { border: 2px solid #000; text-align: center; padding: 2px 6px; overflow: hidden; }
+    .ttl { font-size: clamp(18px, 2.3vw, 48px) !important; border: 2px solid #000; border-bottom: none; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #00ffff; font-size: clamp(22px, 3.2vw, 56px); font-weight: 700; padding: 8px; }
+    th.col { font-size: clamp(15px, 1.7vw, 32px); }
+    td.hr { font-weight: 700; font-size: clamp(14px, 1.5vw, 28px); white-space: nowrap; }
+    td.nm { font-size: clamp(14px, 1.45vw, 28px); font-weight: 700; line-height: 1.1; }
+    td.off { background: #cfcfcf; color: #555; }
+    tr.now td { background: #fff6b0; }
+    tr.now td.off { background: #cfcfcf; }
+    tr.past td { color: #888; }
+    tr.past td.nm { color: #555; }
+    .hidebar .bar { display: none; }
+  </style>
+</head>
+<body>
+  <div id="login">
+    <h1>AWIZACJA – TV</h1>
+    <p>Wpisz kod TV z panelu administratora</p>
+    <input id="code" maxlength="10" autocomplete="off">
+    <div><button id="go">Zaloguj TV</button></div>
+    <div id="err"></div>
+  </div>
+  <div id="board">
+    <div class="bar">
+      <select id="mode">
+        <option value="both">KRAJ + EKSPORT obok siebie</option>
+        <option value="kraj">Tylko KRAJ</option>
+        <option value="eksport">Tylko EKSPORT</option>
+      </select>
+      <button id="prev">◀</button>
+      <span id="dlabel"></span>
+      <button id="next">▶</button>
+      <button id="today">Dziś</button>
+      <span class="sp"></span>
+      <button id="fs">Pełny ekran</button>
+      <span id="clock"></span>
+    </div>
+    <div id="grid"></div>
+  </div>
+  <script src="/tv.js?v=2"></script>
+</body>
+</html>

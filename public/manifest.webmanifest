@@ -1,0 +1,2 @@
+{"name":"Awizacja","short_name":"Awizacja","start_url":"/","display":"standalone","background_color":"#e4f1f8","theme_color":"#5cb6dc","lang":"pl",
+ "icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"/icon.svg","sizes":"any","type":"image/svg+xml"}]}
